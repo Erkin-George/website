@@ -55,11 +55,16 @@ See `content/posts/README.md` for the full workflow.
 
 ## Active Feature Branch
 
-**`claude/calendar-scheduling`** (planned, not yet built) — a `/schedule` page that:
+**`claude/calendar-scheduling`** — backend built, `/schedule` page UI not yet built. Goal:
 - Shows 2-week availability grid (busy blocks visible, event names hidden)
 - Lets visitors book 30-min slots directly to Google Calendar
 - Uses Google Calendar API with OAuth (owner authorizes once; visitors don't need to log in)
-- Requires env vars: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, `GOOGLE_CALENDAR_ID`
+
+Done so far: `lib/google-calendar.ts` (freebusy + createBooking), routes `/api/auth/google`
+(+ `/callback`, gated by `ENABLE_AUTH_SETUP`), `/api/availability`, `/api/book`.
+Setup guide: `docs/google-calendar-setup.md`; env template: `.env.example`
+(`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, `GOOGLE_REFRESH_TOKEN`,
+`GOOGLE_CALENDAR_ID`, `ENABLE_AUTH_SETUP`).
 
 ## Branch Conventions
 
